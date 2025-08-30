@@ -1,0 +1,123 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Arctic Tech",
+    "theme_version": "1.0.0",
+    "theme_author": "Naveen Bhavnani",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://support.shopify.com/"
+  },
+  {
+    "name": "t:general.typography",
+    "settings": [
+      {
+        "type": "header",
+        "content": "t:general.fonts"
+      },
+      {
+        "type": "font_picker",
+        "id": "type_primary_font",
+        "default": "inter_n4",
+        "label": "t:general.primary"
+      }
+    ]
+  },
+  {
+    "name": "t:general.layout",
+    "settings": [
+      {
+        "type": "select",
+        "id": "max_page_width",
+        "label": "t:labels.page_width",
+        "options": [
+          {
+            "value": "90rem",
+            "label": "t:options.page_width.narrow"
+          },
+          {
+            "value": "110rem",
+            "label": "t:options.page_width.wide"
+          }
+        ],
+        "default": "90rem"
+      },
+      {
+        "type": "range",
+        "id": "min_page_margin",
+        "min": 10,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "t:labels.page_margin",
+        "default": 20
+      }
+    ]
+  },
+  {
+    "name": "t:general.colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "background_color",
+        "default": "#1a1a1a",
+        "label": "t:labels.background"
+      },
+      {
+        "type": "color",
+        "id": "background_secondary",
+        "default": "#2d2d2d",
+        "label": "Secondary Background"
+      },
+      {
+        "type": "color",
+        "id": "foreground_color",
+        "default": "#ffffff",
+        "label": "t:labels.foreground"
+      },
+      {
+        "type": "color",
+        "id": "foreground_accent",
+        "default": "#00d4ff",
+        "label": "Accent Text"
+      },
+      {
+        "type": "color",
+        "id": "card_background",
+        "default": "#2d2d2d",
+        "label": "Card Background"
+      },
+      {
+        "type": "color",
+        "id": "accent_primary",
+        "default": "#00d4ff",
+        "label": "Primary Accent Color (Bright Cyan)"
+      },
+      {
+        "type": "color",
+        "id": "accent_secondary",
+        "default": "#00b8e6",
+        "label": "Secondary Accent Color (Deep Cyan)"
+      },
+      {
+        "type": "range",
+        "id": "input_corner_radius",
+        "min": 0,
+        "max": 25,
+        "step": 1,
+        "unit": "px",
+        "label": "t:labels.input_corner_radius",
+        "default": 3
+      },
+      {
+        "type": "range",
+        "id": "card_corner_radius",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "px",
+        "label": "Card Corner Radius",
+        "default": 2
+      }
+    ]
+  }
+]

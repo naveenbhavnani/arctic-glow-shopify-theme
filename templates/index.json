@@ -1,0 +1,82 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "hero_title": "Arctic Tech Store",
+        "hero_description": "Modern technology meets premium design. Discover cutting-edge products crafted for the digital age with precision and innovation.",
+        "hero_button_text": "Explore Collection",
+        "hero_button_url": "/collections/all"
+      }
+    },
+    "featured-products": {
+      "type": "featured-products",
+      "settings": {
+        "section_title": "Featured Products",
+        "section_description": "Carefully curated technology and lifestyle products designed to enhance your modern experience.",
+        "products_limit": 6
+      }
+    },
+    "features": {
+      "type": "features",
+      "blocks": {
+        "feature-1": {
+          "type": "feature",
+          "settings": {
+            "title": "Fast Shipping",
+            "description": "Premium delivery service with real-time tracking - guaranteed arrival within 48 hours worldwide",
+            "icon_code": "🚚"
+          }
+        },
+        "feature-2": {
+          "type": "feature",
+          "settings": {
+            "title": "Secure Checkout",
+            "description": "Advanced encryption and secure payment processing - your personal data is always protected",
+            "icon_code": "🔒"
+          }
+        },
+        "feature-3": {
+          "type": "feature",
+          "settings": {
+            "title": "Easy Returns",
+            "description": "Not completely satisfied? Return any product within 30 days with our hassle-free return policy",
+            "icon_code": "↩️"
+          }
+        },
+        "feature-4": {
+          "type": "feature",
+          "settings": {
+            "title": "Premium Quality",
+            "description": "Every product undergoes strict quality control testing to ensure premium standards and reliability",
+            "icon_code": "⭐"
+          }
+        }
+      },
+      "block_order": [
+        "feature-1",
+        "feature-2",
+        "feature-3",
+        "feature-4"
+      ],
+      "settings": {
+        "section_title": "Why Choose Arctic Tech",
+        "section_description": "Experience the future of online shopping with our innovative approach to quality, service, and customer satisfaction."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "featured-products",
+    "features"
+  ]
+}

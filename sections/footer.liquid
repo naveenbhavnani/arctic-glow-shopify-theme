@@ -1,0 +1,221 @@
+<footer class="site-footer full-width">
+  <div class="footer-content">
+    {% if section.settings.menu.links.size > 0 %}
+      <div class="footer-links">
+        {% for link in section.settings.menu.links %}
+          <a href="{{ link.url }}">{{ link.title }}</a>
+        {% endfor %}
+      </div>
+    {% endif %}
+    
+    <div class="footer-info">
+      <div class="footer-copyright">
+        <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | default: "Midnight Luxe" }}. All rights reserved.</p>
+        {% if section.settings.footer_description != blank %}
+          <p class="footer-tagline">{{ section.settings.footer_description }}</p>
+        {% else %}
+          <p class="footer-tagline">Crafted with precision and elegance.</p>
+        {% endif %}
+      </div>
+      
+      {% if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 %}
+        <div class="footer-payment">
+          <p class="payment-label">We Accept:</p>
+          <div class="payment-icons">
+            {% for type in shop.enabled_payment_types %}
+              {{ type | payment_type_svg_tag }}
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</footer>
+
+{% stylesheet %}
+  .site-footer {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 3rem 0 1rem;
+    text-align: center;
+    border-top: 1px solid var(--glass-border);
+    margin-top: 3rem;
+    position: relative;
+  }
+
+  .site-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(10, 10, 10, 0.8), rgba(26, 26, 26, 0.6));
+    z-index: 1;
+  }
+
+  .footer-content {
+    max-width: calc(var(--page-width) - var(--page-margin) * 2);
+    margin: 0 auto;
+    padding: 0 var(--page-margin);
+    position: relative;
+    z-index: 2;
+  }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-links a {
+    color: var(--color-foreground);
+    text-decoration: none;
+    transition: var(--transition-base);
+    padding: 0.5rem 0;
+    position: relative;
+  }
+
+  .footer-links a:hover {
+    color: var(--color-foreground-accent);
+    transform: translateY(-2px);
+  }
+
+  .footer-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 1px;
+    background: var(--gradient-text);
+    transition: all var(--transition-base);
+    transform: translateX(-50%);
+  }
+
+  .footer-links a:hover::after {
+    width: 100%;
+  }
+
+  .footer-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-copyright p {
+    margin: 0;
+    opacity: 0.8;
+    line-height: 1.6;
+  }
+
+  .footer-tagline {
+    font-style: italic;
+    margin-top: 0.5rem !important;
+    opacity: 0.6;
+    font-size: 0.9rem;
+  }
+
+  .footer-payment {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .payment-label {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin: 0;
+  }
+
+  .payment-icons {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .payment-icons svg {
+    width: 32px;
+    height: 20px;
+    opacity: 0.7;
+    transition: var(--transition-base);
+  }
+
+  .payment-icons svg:hover {
+    opacity: 1;
+    transform: var(--hover-scale);
+  }
+
+  /* Mobile Styles */
+  @media (max-width: 768px) {
+    .site-footer {
+      padding: 2rem 0 1rem;
+    }
+    
+    .footer-links {
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .footer-info {
+      flex-direction: column;
+      gap: 1.5rem;
+      text-align: center;
+    }
+    
+    .footer-payment {
+      width: 100%;
+    }
+    
+    .payment-icons {
+      max-width: 100%;
+    }
+  }
+
+  /* Small mobile */
+  @media (max-width: 480px) {
+    .footer-content {
+      padding: 0 1rem;
+    }
+    
+    .footer-links {
+      gap: 0.5rem;
+    }
+    
+    .footer-copyright {
+      font-size: 0.9rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:general.footer",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:labels.menu"
+    },
+    {
+      "type": "text",
+      "id": "footer_description",
+      "label": "Footer Tagline",
+      "default": "Crafted with precision and elegance."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "t:labels.show_payment_icons",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

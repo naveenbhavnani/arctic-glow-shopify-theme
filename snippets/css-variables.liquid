@@ -1,0 +1,61 @@
+{% style %}
+  {% # Loads all font variantions with display: swap %}
+  {{ settings.type_primary_font | font_face: font_display: 'swap' }}
+  {{ settings.type_primary_font | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
+  {{ settings.type_primary_font | font_modify: 'weight', 'bold' | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
+  {{ settings.type_primary_font | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
+
+  :root {
+    --font-primary--family: {{ settings.type_primary_font.family }}, {{ settings.type_primary_font.fallback_families }};
+    --font-primary--style: {{ settings.type_primary_font.style }};
+    --font-primary--weight: {{ settings.type_primary_font.weight }};
+    --page-width: {{ settings.max_page_width }};
+    --page-margin: {{ settings.min_page_margin }}px;
+    --color-background: {{ settings.background_color }};
+    --color-background-secondary: {{ settings.background_secondary }};
+    --color-foreground: {{ settings.foreground_color }};
+    --color-foreground-accent: {{ settings.foreground_accent }};
+    --color-card-background: {{ settings.card_background }};
+    --style-border-radius-inputs: {{ settings.input_corner_radius }}px;
+    --style-border-radius-cards: {{ settings.card_corner_radius }}px;
+    
+    /* Arctic Tech Variables */
+    --color-accent-primary: {{ settings.accent_primary }};
+    --color-accent-secondary: {{ settings.accent_secondary }};
+    
+    /* Arctic Tech Theme Colors */
+    --gradient-background: linear-gradient(135deg, {{ settings.background_color }} 0%, {{ settings.background_secondary }} 100%);
+    --bright-cyan: #00d4ff;
+    --deep-cyan: #00b8e6;
+    --premium-dark: #1a1a1a;
+    --charcoal-card: #2d2d2d;
+    --light-grey: #e5e5e5;
+    --pure-white: #ffffff;
+    
+    /* Arctic Tech Design Variables */
+    --glass-background: rgba(45, 45, 45, 0.95);
+    --glass-border: rgba(0, 212, 255, 0.3);
+    --glass-blur: blur(12px);
+    --glass-nav: rgba(26, 26, 26, 0.95);
+    --card-border: 1px solid #404040;
+    --tech-gradient: linear-gradient(135deg, rgba(0, 212, 255, 0.1) 0%, rgba(0, 184, 230, 0.05) 100%);
+    
+    /* Arctic Tech Typography Variables */
+    --font-headline: 'Inter', 'SF Pro Display', -apple-system, sans-serif;
+    --font-body: 'Inter', -apple-system, sans-serif;
+    --font-mono: 'SF Mono', 'Consolas', monospace;
+    --shadow-card: 0 8px 25px rgba(0, 0, 0, 0.4);
+    --shadow-hover: 0 20px 40px rgba(0, 212, 255, 0.2);
+    --shadow-button: 0 4px 12px rgba(0, 212, 255, 0.4);
+    --luxury-gradient: linear-gradient(135deg, var(--bright-cyan) 0%, var(--deep-cyan) 100%);
+    
+    /* Arctic Tech Animation Variables */
+    --transition-base: 0.3s ease-out;
+    --transition-slow: 0.5s ease-out;
+    --hover-transform: translateY(-4px);
+    --hover-scale: scale(1.02);
+    --button-hover: translateY(-2px);
+    --card-hover: translateY(-8px);
+    --fade-in: fadeInUp 0.6s ease-out;
+  }
+{% endstyle %}

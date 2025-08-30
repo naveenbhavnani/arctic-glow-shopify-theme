@@ -1,0 +1,284 @@
+<section class="features full-width">
+  <div class="features-container">
+    <div class="section-header">
+      <h2>{{ section.settings.section_title | default: "Why Choose Midnight Luxe?" }}</h2>
+      <p>{{ section.settings.section_description | default: "Premium quality meets sophisticated design in every product we offer" }}</p>
+    </div>
+    
+    <div class="features-grid">
+      {% for block in section.blocks %}
+        <div class="feature-item" {{ block.shopify_attributes }}>
+          <div class="feature-icon">
+            {% if block.settings.icon_code != blank %}
+              {{ block.settings.icon_code }}
+            {% else %}
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                <path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            {% endif %}
+          </div>
+          <h3>{{ block.settings.title | default: "Feature Title" }}</h3>
+          <p>{{ block.settings.description | default: "Feature description goes here" }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .features {
+    padding: 5rem 0;
+    background: var(--gradient-background);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .features::before {
+    content: 'WHY CHOOSE US';
+    position: absolute;
+    top: 2rem;
+    right: 3rem;
+    background: var(--color-accent-primary);
+    color: white;
+    padding: 0.5rem 1.5rem;
+    font-family: var(--font-headline);
+    font-weight: 700;
+    font-size: 0.8rem;
+    border-radius: var(--style-border-radius-cards);
+    box-shadow: var(--shadow-button);
+    z-index: 10;
+  }
+
+  .features-container {
+    max-width: calc(var(--page-width) - var(--page-margin) * 2);
+    margin: 0 auto;
+    padding: 0 var(--page-margin);
+    position: relative;
+    z-index: 2;
+  }
+
+  .features .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .features .section-header h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    color: var(--soft-black);
+    font-family: var(--font-headline);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 5;
+  }
+
+  .features .section-header p {
+    font-size: 1rem;
+    color: var(--soft-black);
+    font-family: var(--font-body);
+    max-width: 500px;
+    margin: 1rem auto;
+    line-height: 1.6;
+    background: var(--color-card-background);
+    padding: 1rem;
+    border: var(--card-border);
+    border-radius: var(--style-border-radius-cards);
+    box-shadow: var(--shadow-card);
+    text-align: center;
+    position: relative;
+    z-index: 5;
+  }
+  
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 4rem;
+    position: relative;
+  }
+  
+
+  .feature-item {
+    text-align: center;
+    padding: 1.5rem;
+    background: var(--color-card-background);
+    border: var(--card-border);
+    border-radius: var(--style-border-radius-cards);
+    transition: var(--transition-base);
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    z-index: 2;
+  }
+  
+
+
+  .feature-item:hover {
+    transform: var(--hover-transform);
+    background: var(--tech-gradient);
+    box-shadow: var(--shadow-hover);
+    z-index: 10;
+  }
+
+  .feature-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    margin: 0 auto 1rem;
+    background: var(--blue-gradient);
+    border: 2px solid var(--color-accent-primary);
+    border-radius: 50%;
+    color: white;
+    box-shadow: var(--shadow-button);
+    position: relative;
+  }
+
+  .feature-icon svg {
+    width: 40px;
+    height: 40px;
+  }
+
+  .feature-item h3 {
+    color: var(--soft-black);
+    margin-bottom: 0.8rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    font-family: var(--font-headline);
+    letter-spacing: 0.5px;
+  }
+
+  .feature-item p {
+    color: var(--color-foreground);
+    line-height: 1.5;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+  }
+
+  /* Mobile Styles */
+  @media (max-width: 768px) {
+    .features {
+      padding: 3rem 0;
+    }
+    
+    .features .section-header {
+      margin-bottom: 3rem;
+    }
+    
+    .features .section-header h2 {
+      font-size: 2rem;
+    }
+    
+    .features-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    
+    .feature-item {
+      padding: 1.5rem;
+    }
+  }
+
+  /* Animation */
+  .feature-item {
+    animation: fadeInUp 0.6s ease-out backwards;
+  }
+
+  .feature-item:nth-child(1) { animation-delay: 0.1s; }
+  .feature-item:nth-child(2) { animation-delay: 0.2s; }
+  .feature-item:nth-child(3) { animation-delay: 0.3s; }
+  .feature-item:nth-child(4) { animation-delay: 0.4s; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Features Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "default": "Why Choose Midnight Luxe?"
+    },
+    {
+      "type": "textarea",
+      "id": "section_description",
+      "label": "Section Description",
+      "default": "Premium quality meets sophisticated design in every product we offer"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Feature Title",
+          "default": "Feature Title"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Feature Description",
+          "default": "Feature description goes here"
+        },
+        {
+          "type": "html",
+          "id": "icon_code",
+          "label": "Icon Code (SVG or Emoji)",
+          "info": "Paste SVG code or use emoji like 🚚, 🔒, ↩️, ⭐"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Features Section",
+      "category": "Layout",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Free Shipping",
+            "description": "Complimentary shipping on all orders over $100 worldwide",
+            "icon_code": "🚚"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Secure Checkout",
+            "description": "256-bit SSL encryption ensures your data stays protected",
+            "icon_code": "🔒"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Easy Returns",
+            "description": "30-day hassle-free returns with full refund guarantee",
+            "icon_code": "↩️"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Premium Quality",
+            "description": "Hand-selected products with meticulous attention to detail",
+            "icon_code": "⭐"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
